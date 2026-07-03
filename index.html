@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blog das Focas 🦭✨</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: #1b2a6b;
+    background: white;
+    border: 8px solid #8ecbff;
+    min-height: 100vh;
+    box-sizing: border-box;
+}
+
+/* Estrelinhas */
+.star {
+    position: fixed;
+    top: -20px;
+    width: 0;
+    height: 0;
+    opacity: 0.9;
+    animation: fall linear infinite;
+    pointer-events: none;
+}
+
+.star::before,
+.star::after {
+    content: "";
+    position: absolute;
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-bottom: 10px solid #bfe6ff;
+}
+
+.star::before {
+    transform: rotate(35deg);
+}
+
+.star::after {
+    transform: rotate(-35deg);
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(-10px);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(110vh);
+        opacity: 0;
+    }
+}
+
+header {
+    text-align: center;
+    padding: 30px;
+}
+
+main {
+    max-width: 850px;
+    margin: 30px auto;
+    background: #f5fbff;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.05);
+}
+
+.seal {
+    width: 550px;
+    max-width: 95%;
+    border-radius: 25px;
+    display: block;
+    margin: 20px auto;
+    box-shadow: 0 0 20px rgba(120,180,255,0.3);
+}
+
+..character {
+    width: 500px; /* aumentei o tamanho */
+    max-width: 95%;
+    display: block;
+    margin: 20px auto;
+    border-radius: 15px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+}
+
+h1,
+h2 {
+    color: #3a66b3;
+    text-align: center;
+}
+
+p {
+    text-align: center;
+    line-height: 1.6;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🦭 Blog das Focas ✨</h1>
+</header>
+
+<main>
+
+    <h2>Minha primeira imagem de foca</h2>
+
+    <img
+        class="seal"
+        src="https://blogdopescador.com/wp-content/uploads/2022/11/foca-comum-2.jpg"
+        alt="Foca fofa">
+
+    <p><strong>Por: Valentina Schneider</strong></p>
+
+    <p>
+        Bem-vindo(a) ao meu blog sobre foquinhas lindas!
+        Aqui vou compartilhar meu conhecimento sobre essas
+        criaturas incríveis do oceano. 💙
+    </p>
+
+    <h2>Personagem especial</h2>
+
+    <img
+        class="character"
+        src="https://static.jojowiki.com/images/5/51/latest/20220310020952/Narancia_ASB_R.png"
+        alt="Narancia Ghirga">
+
+    <p>Este é o Narancia Ghirga de JoJo!</p>
+
+</main>
+
+<script>
+for (let i = 0; i < 50; i++) {
+    const star = document.createElement("div");
+    star.className = "star";
+    star.style.left = Math.random() * 100 + "vw";
+    star.style.animationDuration = (2 + Math.random() * 5) + "s";
+    star.style.animationDelay = Math.random() * 5 + "s";
+    document.body.appendChild(star);
+}
+</script>
+
+</body>
+</html>
